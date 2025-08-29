@@ -20,7 +20,7 @@ function setupMusicControl() {
           musicBtn.innerHTML = '<i class="fas fa-exclamation-circle"></i> Click to play';
         });
       }
-      musicBtn.innerHTML = '<i class="fas fa-pause"></i> Thats enough singing!';
+      musicBtn.innerHTML = '<i class="fas fa-pause"></i> Ok! Thats enough singing!';
     }
     isPlaying = !isPlaying;
   }
@@ -31,7 +31,7 @@ function setupMusicControl() {
     playPromise
       .then(() => {
         isPlaying = true;
-        musicBtn.innerHTML = '<i class="fas fa-pause"></i> Pause Music';
+        musicBtn.innerHTML = '<i class="fas fa-pause"></i> Ok! Thats enough singing!';
       })
       .catch(() => {
         musicBtn.classList.remove('d-none');
@@ -62,8 +62,10 @@ let countDown = new Date('Sep 7, 2025 00:00:00').getTime(),
       document.getElementById('seconds').innerText = Math.floor((distance % (minute)) / second);
 
     if (distance < 0) {
-
       timer.classList.add('d-none');
+      // Hide the kiss GIF when countdown ends
+      const kissGif = document.getElementById('kiss-gif');
+      if (kissGif) kissGif.style.display = 'none';
       confetti();
       clearInterval(x);
       _slideSatu();
@@ -198,7 +200,9 @@ new TypeIt("#teks1", {
 }).go();
 
 new TypeIt("#teks2", {
-  strings: ["You are the best girl ever, my answered prayers and i love you deeply. Thank you for making me so happy.", "I love you more and more every day.", "- Wish you all the best in this special day.", "Happy Birthday! Bucky Osasenaga Omoehigie"],
+  strings: ["You are the best girl ever, my answered prayers and i love you deeply. Thank you for making me so happy.", "I love you more and more every day.", "- Wish you all the best in this special day.", "Happy Birthday! Bucky Osasenaga Omoehigie",
+    "Osawe mi!"
+  ],
   startDelay: 2000,
   speed: 75,
   waitUntilVisible: true
