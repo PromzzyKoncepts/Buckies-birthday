@@ -1,12 +1,49 @@
-// Fungsi untuk memulai musik
-function playMusic() {
+// Music control functionality
+function setupMusicControl() {
   const music = document.getElementById('background-music');
-  music.play();
+  const musicBtn = document.getElementById('music-control');
+  let isPlaying = false;
+
+  // Show music button when countdown is active
+  musicBtn.classList.remove('d-none');
+
+  // Toggle music playback
+  function toggleMusic() {
+    if (isPlaying) {
+      music.pause();
+      musicBtn.innerHTML = '<i class="fas fa-pause"></i> Cue the music mort!';
+    } else {
+      const playPromise = music.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.log('Playback prevented:', error);
+          musicBtn.innerHTML = '<i class="fas fa-exclamation-circle"></i> Click to play';
+        });
+      }
+      musicBtn.innerHTML = '<i class="fas fa-pause"></i> Thats enough singing!';
+    }
+    isPlaying = !isPlaying;
+  }
+
+  // Initial play attempt
+  const playPromise = music.play();
+  if (playPromise !== undefined) {
+    playPromise
+      .then(() => {
+        isPlaying = true;
+        musicBtn.innerHTML = '<i class="fas fa-pause"></i> Pause Music';
+      })
+      .catch(() => {
+        musicBtn.classList.remove('d-none');
+      });
+  }
+
+  // Add click event to button
+  musicBtn.addEventListener('click', toggleMusic);
 }
-window.addEventListener('DOMContentLoaded', function() {
-  playMusic();
-});
-document.body.addEventListener('click', playMusic, { once: true });
+
+// Initialize music control when DOM is loaded
+window.addEventListener('DOMContentLoaded', setupMusicControl);
 const content = document.getElementById('content');
 const footer = document.getElementsByTagName('footer')[0];
 const timer = document.getElementById('timer');
@@ -15,12 +52,12 @@ const second = 1000,
   minute = second * 60,
   hour = minute * 60,
   day = hour * 24;
-let countDown = new Date('Oct 22, 2023 00:00:00').getTime(),
+let countDown = new Date('Sep 7, 2025 00:00:00').getTime(),
   x = setInterval(function () {
     let now = new Date().getTime(),
       distance = countDown - now;
-    // document.getElementById('days').innerText = Math.floor(distance / (day)),
-    document.getElementById('hours').innerText = Math.floor(distance / (hour)),
+    document.getElementById('days').innerText = Math.floor(distance / (day)),
+    document.getElementById('hours').innerText = Math.floor((distance % (day)) / (hour)),
       document.getElementById('minutes').innerText = Math.floor((distance % (hour)) / (minute)),
       document.getElementById('seconds').innerText = Math.floor((distance % (minute)) / second);
 
@@ -154,14 +191,14 @@ const _slideEnam = function () {
 
 
 new TypeIt("#teks1", {
-  strings: ["Hari ini, saya langitkan semua doa terbaik saya untuk kamu.", "Semoga hal-hal yang membuat kamu runtuh turut menjadi alasan kamu untuk tetap tumbuh.", "Semoga dunia senantiasa menjaga kamu dimanapun kamu berada.", "Semoga hari-hari kamu selalu diiringi cinta yang tak pernah ada batasnya." , "Semoga setiap langkahmu dimudahkan hingga tercapai apa yang kamu inginkan."],
+  strings: ["Today, I send all my best prayers for you.", "May the things that break you also become reasons for you to keep growing.", "May the world always protect you wherever you are.", "May your days always be accompanied by endless love." , "May every step you take be eased until you achieve what you desire."],
   startDelay: 4000,
   speed: 75,
   waitUntilVisible: true
 }).go();
 
 new TypeIt("#teks2", {
-  strings: ["Dengan ataupun tanpaku, semoga semesta selalu membahagiakan kamu bagimanapun caranya.", " ", "barakallah fi umrik, terima kasih sudah bertahan sampai sejauh ini.", " ", "- Wish all you the best"],
+  strings: ["You are the best girl ever, my answered prayers and i love you deeply. Thank you for making me so happy.", "I love you more and more every day.", "- Wish you all the best in this special day.", "Happy Birthday! Bucky Osasenaga Omoehigie"],
   startDelay: 2000,
   speed: 75,
   waitUntilVisible: true
@@ -169,7 +206,7 @@ new TypeIt("#teks2", {
 
 
 new TypeIt("#trims", {
-  strings: ["Terimakasih."],
+  strings: ["Thank you."],
   startDelay: 2000,
   speed: 150,
   loop: false,
